@@ -1,0 +1,396 @@
+at278@dat278:~ $ ls
+Desktop  Documents  Downloads  labs  Music  Pictures  Public  Templates  Videos
+dat278@dat278:~ $ cd labs/
+dat278@dat278:~/labs $ ls
+lab1  lab1_template  lab2  lab2_template  lab3  lab3_template  lab4  lab4_template
+dat278@dat278:~/labs $ cd lab4
+dat278@dat278:~/labs/lab4 $ ls
+commands.txt  encrypt_and_update_lab_files.sh  lab4_template.sha256  pipeline.py  roofline.py  ta_public.pem
+config.json   kernels                          make_executable.sh    results.py   run.sh       utils
+dat278@dat278:~/labs/lab4 $ ./run.sh set_freq 2400
+[sudo] password for dat278: 
+-------------------------------------------
+ Frequency           : 2400 MHz
+ Governor            : userspace
+ Allowed range       : 1500 - 2400 MHz
+ Temperature         : 45.0 C
+ Throttled           : 0x0   (0x0 = never throttled since boot)
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh calibrate
+Waiting for rest state: CPU  0% busy (limit 5%), 46.6 C (limit 59 C) - 5/5 s   
+Idle power at 2400 MHz: run 1 of 5 (10 s)... 2.32 W
+Idle power at 2400 MHz: run 2 of 5 (10 s)... 2.32 W
+Idle power at 2400 MHz: run 3 of 5 (10 s)... 2.34 W
+Idle power at 2400 MHz: run 4 of 5 (10 s)... 2.35 W
+Idle power at 2400 MHz: run 5 of 5 (10 s)... 2.35 W
+Waiting for rest state: CPU  0% busy (limit 5%), 49.4 C (limit 59 C) - 5/5 s   
+Measuring the memory roof at 2400 MHz...
+Waiting for rest state: CPU  0% busy (limit 5%), 52.7 C (limit 59 C) - 5/5 s   
+Measuring the compute roof at 2400 MHz...
+Waiting for rest state: CPU  0% busy (limit 5%), 53.2 C (limit 59 C) - 5/5 s   
+Idle power at 1500 MHz: run 1 of 5 (10 s)... 1.76 W
+Idle power at 1500 MHz: run 2 of 5 (10 s)... 1.73 W
+Idle power at 1500 MHz: run 3 of 5 (10 s)... 1.72 W
+Idle power at 1500 MHz: run 4 of 5 (10 s)... 1.72 W
+Idle power at 1500 MHz: run 5 of 5 (10 s)... 1.71 W
+-------------------------------------------
+ Idle power, 2400 MHz         : 2.34 W
+ Memory roof, 2400 MHz        : 11.01 GB/s at 5.93 W
+ Compute roof, 2400 MHz       : 149.00 GFLOP/s at 7.68 W
+ Idle power, 1500 MHz         : 1.72 W
+-------------------------------------------
+Saved to config.json. The frequency is back to 2400 MHz.
+dat278@dat278:~/labs/lab4 $ nano config.json 
+dat278@dat278:~/labs/lab4 $ nano config.json 
+dat278@dat278:~/labs/lab4 $ nano config.json 
+dat278@dat278:~/labs/lab4 $ nano config.json 
+dat278@dat278:~/labs/lab4 $ ./run.sh preproc 1
+Waiting for rest state: CPU  0% busy (limit 5%), 54.9 C (limit 59 C) - 5/5 s   
+Measuring P1 at 2400 MHz...
+-------------------------------------------
+ Variant             : P1 (1 thread(s))
+ Latency             : 68.8409 ms per frame
+ Performance         : 0.080 GFLOP/s
+ Energy              : 264.812 mJ per frame
+ Power               : 3.85 W   (average over the run)
+ Time                : 3.11 s
+ Power samples       : 123
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 54.9 -> 58.2 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh conv 1
+Waiting for rest state: CPU  0% busy (limit 5%), 54.9 C (limit 59 C) - 5/5 s   
+Measuring C1 at 2400 MHz...
+-------------------------------------------
+ Variant             : C1 (1 thread(s))
+ Latency             : 176.5239 ms per frame
+ Performance         : 2.587 GFLOP/s
+ Energy              : 585.504 mJ per frame
+ Power               : 3.32 W   (average over the run)
+ Time                : 3.18 s
+ Power samples       : 134
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 54.9 -> 55.4 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh roofline P1 C1
+
+Variant      OI   Latency  GFLOP/s  % roof  Power   Energy  GFLOP/J  % best  Const.
+         FLOP/B        ms                       W       mJ             eff.   share
+-----------------------------------------------------------------------------------
+P1         0.25     68.84     0.08      3%   3.85    264.8    0.021      5%     61%
+C1         62.9    176.52     2.59      2%   3.32    585.5    0.780      4%     71%
+
+% roof: performance / time roof at its OI.   % best eff.: GFLOP/J / energy roof at its OI.
+Const. share: part of the energy spent on the constant power (2.34 W).
+Plot saved to plots/rooflines_1.png
+dat278@dat278:~/labs/lab4 $ ./run.sh preproc 2
+Waiting for rest state: CPU  0% busy (limit 5%), 56.0 C (limit 59 C) - 5/5 s   
+Measuring P2 at 2400 MHz...
+-------------------------------------------
+ Variant             : P2 (1 thread(s))
+ Latency             : 5.1782 ms per frame
+ Performance         : 1.068 GFLOP/s
+ Energy              : 23.028 mJ per frame
+ Power               : 4.45 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 117
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 56.0 -> 60.4 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh preproc 3
+Waiting for rest state: CPU  0% busy (limit 5%), 55.4 C (limit 59 C) - 5/5 s   
+Measuring P3 at 2400 MHz...
+-------------------------------------------
+ Variant             : P3 (4 thread(s))
+ Latency             : 5.2633 ms per frame
+ Performance         : 1.051 GFLOP/s
+ Energy              : 30.376 mJ per frame
+ Power               : 5.77 W   (average over the run)
+ Time                : 3.01 s
+ Power samples       : 97
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 55.4 -> 61.5 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh preproc 4
+Waiting for rest state: CPU  0% busy (limit 5%), 56.5 C (limit 59 C) - 5/5 s   
+Measuring P4 at 2400 MHz...
+-------------------------------------------
+ Variant             : P4 (4 thread(s))
+ Latency             : 5.2400 ms per frame
+ Performance         : 1.055 GFLOP/s
+ Energy              : 27.873 mJ per frame
+ Power               : 5.32 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 98
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 56.5 -> 60.9 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh conv 2
+Waiting for rest state: CPU  0% busy (limit 5%), 55.4 C (limit 59 C) - 5/5 s   
+Measuring C2 at 2400 MHz...
+-------------------------------------------
+ Variant             : C2 (1 thread(s))
+ Latency             : 48.5245 ms per frame
+ Performance         : 9.410 GFLOP/s
+ Energy              : 179.190 mJ per frame
+ Power               : 3.69 W   (average over the run)
+ Time                : 3.06 s
+ Power samples       : 128
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 55.4 -> 57.6 C
+ Other programs      : 0.7% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh conv 3
+Waiting for rest state: CPU  0% busy (limit 5%), 55.4 C (limit 59 C) - 5/5 s   
+Measuring C3 at 2400 MHz...
+-------------------------------------------
+ Variant             : C3 (1 thread(s))
+ Latency             : 19.7687 ms per frame
+ Performance         : 23.098 GFLOP/s
+ Energy              : 87.385 mJ per frame
+ Power               : 4.42 W   (average over the run)
+ Time                : 3.03 s
+ Power samples       : 127
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 55.4 -> 59.3 C
+ Other programs      : 0.4% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh conv 4
+Waiting for rest state: CPU  0% busy (limit 5%), 57.1 C (limit 59 C) - 5/5 s   
+Measuring C4 at 2400 MHz...
+-------------------------------------------
+ Variant             : C4 (4 thread(s))
+ Latency             : 13.3351 ms per frame
+ Performance         : 34.242 GFLOP/s
+ Energy              : 93.438 mJ per frame
+ Power               : 7.01 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 106
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 57.1 -> 65.9 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh conv 5
+Waiting for rest state: CPU  0% busy (limit 5%), 57.1 C (limit 59 C) - 5/5 s   
+Measuring C5 at 2400 MHz...
+-------------------------------------------
+ Variant             : C5 (4 thread(s))
+ Latency             : 5.5912 ms per frame
+ Performance         : 81.666 GFLOP/s
+ Energy              : 51.438 mJ per frame
+ Power               : 9.20 W   (average over the run)
+ Time                : 3.01 s
+ Power samples       : 110
+ Frequency           : 2400 MHz (userspace)
+ Temperature         : 57.1 -> 70.3 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+dat278@dat278:~/labs/lab4 $ ./run.sh roofline
+
+Variant      OI   Latency  GFLOP/s  % roof  Power   Energy  GFLOP/J  % best  Const.
+         FLOP/B        ms                       W       mJ             eff.   share
+-----------------------------------------------------------------------------------
+P1         0.25     68.84     0.08      3%   3.85    264.8    0.021      5%     61%
+P2         0.25      5.18     1.07     39%   4.45     23.0    0.240     53%     53%
+P3         0.25      5.26     1.05     38%   5.77     30.4    0.182     40%     41%
+P4         0.25      5.24     1.05     38%   5.32     27.9    0.198     43%     44%
+C1         62.9    176.52     2.59      2%   3.32    585.5    0.780      4%     71%
+C2         62.9     48.52     9.41      6%   3.69    179.2    2.548     14%     63%
+C3         62.9     19.77    23.10     16%   4.42     87.4    5.226     30%     53%
+C4         62.9     13.34    34.24     23%   7.01     93.4    4.887     28%     33%
+C5         62.9      5.59    81.67     55%   9.20     51.4    8.877     50%     25%
+
+% roof: performance / time roof at its OI.   % best eff.: GFLOP/J / energy roof at its OI.
+Const. share: part of the energy spent on the constant power (2.34 W).
+Plot saved to plots/rooflines_2.png
+dat278@dat278:~/labs/lab4 $ ./run.sh sweep Px Cy
+ERROR: unknown variant PX (P1-P4, C1-C5).
+dat278@dat278:~/labs/lab4 $ ./run.sh sweep P2 C5
+Sweep: P2 C5 at 1500 1800 2000 2200 MHz.
+[sudo] password for dat278: 
+Sorry, try again.
+[sudo] password for dat278: 
+Waiting for rest state: CPU  0% busy (limit 5%), 56.0 C (limit 59 C) - 5/5 s   
+Measuring P2 at 1500 MHz...
+-------------------------------------------
+ Variant             : P2 (1 thread(s))
+ Latency             : 6.0277 ms per frame
+ Performance         : 0.917 GFLOP/s
+ Energy              : 16.943 mJ per frame
+ Power               : 2.81 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 117
+ Frequency           : 1500 MHz (userspace)
+ Temperature         : 56.0 -> 56.5 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+Waiting for rest state: CPU  0% busy (limit 5%), 55.4 C (limit 59 C) - 5/5 s   
+Measuring C5 at 1500 MHz...
+-------------------------------------------
+ Variant             : C5 (4 thread(s))
+ Latency             : 8.6144 ms per frame
+ Performance         : 53.006 GFLOP/s
+ Energy              : 33.467 mJ per frame
+ Power               : 3.89 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 110
+ Frequency           : 1500 MHz (userspace)
+ Temperature         : 55.4 -> 60.9 C
+ Other programs      : 0.1% of the CPU
+-------------------------------------------
+Waiting for rest state: CPU  0% busy (limit 5%), 55.4 C (limit 59 C) - 5/5 s   
+Measuring P2 at 1800 MHz...
+-------------------------------------------
+ Variant             : P2 (1 thread(s))
+ Latency             : 5.6797 ms per frame
+ Performance         : 0.974 GFLOP/s
+ Energy              : 21.273 mJ per frame
+ Power               : 3.75 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 117
+ Frequency           : 1800 MHz (userspace)
+ Temperature         : 55.4 -> 59.8 C
+ Other programs      : 0.4% of the CPU
+-------------------------------------------
+Waiting for rest state: CPU  0% busy (limit 5%), 55.4 C (limit 59 C) - 5/5 s   
+Measuring C5 at 1800 MHz...
+-------------------------------------------
+ Variant             : C5 (4 thread(s))
+ Latency             : 7.2569 ms per frame
+ Performance         : 62.922 GFLOP/s
+ Energy              : 43.247 mJ per frame
+ Power               : 5.96 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 111
+ Frequency           : 1800 MHz (userspace)
+ Temperature         : 55.4 -> 64.8 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+Waiting for rest state: CPU  0% busy (limit 5%), 57.1 C (limit 59 C) - 5/5 s   
+Measuring P2 at 2000 MHz...
+-------------------------------------------
+ Variant             : P2 (1 thread(s))
+ Latency             : 5.5594 ms per frame
+ Performance         : 0.995 GFLOP/s
+ Energy              : 21.304 mJ per frame
+ Power               : 3.83 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 118
+ Frequency           : 2000 MHz (userspace)
+ Temperature         : 57.1 -> 58.2 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+Waiting for rest state: CPU  0% busy (limit 5%), 56.5 C (limit 59 C) - 5/5 s   
+Measuring C5 at 2000 MHz...
+-------------------------------------------
+ Variant             : C5 (4 thread(s))
+ Latency             : 6.5662 ms per frame
+ Performance         : 69.540 GFLOP/s
+ Energy              : 47.633 mJ per frame
+ Power               : 7.25 W   (average over the run)
+ Time                : 3.01 s
+ Power samples       : 108
+ Frequency           : 2000 MHz (userspace)
+ Temperature         : 56.5 -> 67.5 C
+ Other programs      : 0.4% of the CPU
+-------------------------------------------
+Waiting for rest state: CPU  0% busy (limit 5%), 56.0 C (limit 59 C) - 5/5 s   
+Measuring P2 at 2200 MHz...
+-------------------------------------------
+ Variant             : P2 (1 thread(s))
+ Latency             : 5.3842 ms per frame
+ Performance         : 1.027 GFLOP/s
+ Energy              : 22.641 mJ per frame
+ Power               : 4.21 W   (average over the run)
+ Time                : 3.02 s
+ Power samples       : 118
+ Frequency           : 2200 MHz (userspace)
+ Temperature         : 56.0 -> 60.4 C
+ Other programs      : 0.7% of the CPU
+-------------------------------------------
+Waiting for rest state: CPU  0% busy (limit 5%), 57.6 C (limit 59 C) - 5/5 s   
+Measuring C5 at 2200 MHz...
+-------------------------------------------
+ Variant             : C5 (4 thread(s))
+ Latency             : 6.0498 ms per frame
+ Performance         : 75.476 GFLOP/s
+ Energy              : 49.050 mJ per frame
+ Power               : 8.11 W   (average over the run)
+ Time                : 3.01 s
+ Power samples       : 109
+ Frequency           : 2200 MHz (userspace)
+ Temperature         : 57.6 -> 69.2 C
+ Other programs      : 0.0% of the CPU
+-------------------------------------------
+Sweep done: the frequency is back to 2400 MHz.
+dat278@dat278:~/labs/lab4 $ ./run.sh results P2 C5
+variant   MHz  threads  ms/frame  GFLOP/s      W  mJ/frame
+P2       1500        1    6.0277    0.917  2.811    16.943
+P2       1800        1    5.6797    0.974  3.746    21.273
+P2       2000        1    5.5594    0.995  3.832    21.304
+P2       2200        1    5.3842    1.027  4.205    22.641
+P2       2400        1    5.1782    1.068  4.447    23.028
+C5       1500        4    8.6144   53.006  3.885    33.467
+C5       1800        4    7.2569   62.922  5.959    43.247
+C5       2000        4    6.5662   69.540  7.254    47.633
+C5       2200        4    6.0498   75.476  8.108    49.050
+C5       2400        4    5.5912   81.666  9.200    51.438
+
+10 rows (last valid run of each variant and frequency); all 17 runs are in data/results.csv
+dat278@dat278:~/labs/lab4 $ ./run.sh pipeline
+
+=== Patrol mode: deadline 33.3 ms per frame (30 frames/s) ===
+Configuration (variant@MHz)   Latency   Active    Idle   Frame  Avg P  Battery
+                                   ms       mJ      mJ      mJ      W        h
+P2@2400 + C5@2400               10.77     74.5    38.8   113.3   3.40     14.7  <- reference (race to halt)
+P2@2200 + C5@2400               10.98     74.1    38.5   112.5   3.38     14.8
+P2@2000 + C5@2400               11.15     72.7    38.2   110.9   3.33     15.0
+P2@2400 + C5@2200               11.23     72.1    38.0   110.1   3.30     15.1
+P2@2200 + C5@2200               11.43     71.7    37.7   109.4   3.28     15.2
+P2@2000 + C5@2200               11.61     70.4    37.4   107.7   3.23     15.5
+P2@1500 + C5@2400               11.62     68.4    37.3   105.7   3.17     15.8
+P2@1500 + C5@2200               12.08     66.0    36.6   102.6   3.08     16.3
+P2@2400 + C5@1800               12.44     66.3    35.9   102.2   3.07     16.3
+P2@1500 + C5@2000               12.59     64.6    35.7   100.2   3.01     16.6
+P2@2000 + C5@1800               12.82     64.6    35.3    99.8   3.00     16.7
+P2@1800 + C5@1800               12.94     64.5    35.1    99.6   2.99     16.7
+P2@1500 + C5@1800               13.28     60.2    34.5    94.7   2.84     17.6
+P2@2400 + C5@1500               13.79     56.5    33.6    90.1   2.70     18.5
+P2@2200 + C5@1500               14.00     56.1    33.3    89.4   2.68     18.7
+P2@2000 + C5@1500               14.17     54.8    33.0    87.7   2.63     19.0
+P2@1800 + C5@1500               14.29     54.7    32.7    87.5   2.62     19.1
+P2@1500 + C5@1500               14.64     50.4    32.1    82.6   2.48     20.2
+
+
+=== Event mode: deadline 14.0 ms per frame (71 frames/s) ===
+Configuration (variant@MHz)   Latency   Active    Idle   Frame  Avg P  Battery
+                                   ms       mJ      mJ      mJ      W        h
+P2@2400 + C5@2400               10.77     74.5     5.6    80.0   5.72      8.7  <- reference (race to halt)
+P2@2200 + C5@2400               10.98     74.1     5.2    79.3   5.66      8.8
+P2@2000 + C5@2400               11.15     72.7     4.9    77.6   5.55      9.0
+P2@2400 + C5@2200               11.23     72.1     4.8    76.8   5.49      9.1
+P2@2200 + C5@2200               11.43     71.7     4.4    76.1   5.44      9.2
+P2@2000 + C5@2200               11.61     70.4     4.1    74.5   5.32      9.4
+P2@1500 + C5@2400               11.62     68.4     4.1    72.5   5.18      9.7
+P2@1500 + C5@2200               12.08     66.0     3.3    69.3   4.95     10.1
+P2@2400 + C5@1800               12.44     66.3     2.7    69.0   4.93     10.1
+P2@1500 + C5@2000               12.59     64.6     2.4    67.0   4.79     10.4
+P2@2000 + C5@1800               12.82     64.6     2.0    66.6   4.76     10.5
+P2@1800 + C5@1800               12.94     64.5     1.8    66.3   4.74     10.6
+P2@1500 + C5@1800               13.28     60.2     1.2    61.4   4.39     11.4
+P2@2400 + C5@1500               13.79     56.5     0.4    56.9   4.06     12.3
+P2@2200 + C5@1500               14.00     56.1     0.0    56.1   4.01     12.5
+P2@2000 + C5@1500               14.17     54.8     0.0    54.8      -        -  <- MISSES THE DEADLINE
+P2@1800 + C5@1500               14.29     54.7     0.0    54.7      -        -  <- MISSES THE DEADLINE
+P2@1500 + C5@1500               14.64     50.4     0.0    50.4      -        -  <- MISSES THE DEADLINE
+
+
+Idle power while waiting for the next frame: 1.72 W (1500 MHz). Battery: 50 Wh.
+Plot saved to plots/pipeline_1.png
+dat278@dat278:~/labs/lab4 $ 
+
